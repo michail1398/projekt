@@ -76,5 +76,4 @@
   };
 
   btnYes?.addEventListener('click', handleYes);
-  btnYes?.addEventListener('pointerup', (e) => { e.preventDefault(); handleYes(); });
 })();

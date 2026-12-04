@@ -118,6 +118,9 @@ img, svg { display: block; max-width: 100%; }
   transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease;
   position: relative;
   white-space: nowrap;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
 }
 .btn svg { flex-shrink: 0; }
 .btn:active { transform: translateY(1px) scale(0.99); }

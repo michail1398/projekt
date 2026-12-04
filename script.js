@@ -13,8 +13,23 @@
     const pad = 16;
     const maxX = window.innerWidth - b.width - pad;
     const maxY = window.innerHeight - b.height - pad;
-    const x = pad + Math.random() * Math.max(0, maxX - pad);
-    const y = pad + Math.random() * Math.max(0, maxY - pad);
+    const yesRect = btnYes ? btnYes.getBoundingClientRect() : null;
+
+    let x = pad;
+    let y = pad;
+    for (let i = 0; i < 20; i++) {
+      x = pad + Math.random() * Math.max(0, maxX - pad);
+      y = pad + Math.random() * Math.max(0, maxY - pad);
+      const noRect = { left: x, top: y, right: x + b.width, bottom: y + b.height };
+      const overlapsYes = yesRect && !(
+        noRect.right < yesRect.left - 12 ||
+        noRect.left > yesRect.right + 12 ||
+        noRect.bottom < yesRect.top - 12 ||
+        noRect.top > yesRect.bottom + 12
+      );
+      if (!overlapsYes) break;
+    }
+
     btnNo.style.left = `${x}px`;
     btnNo.style.top = `${y}px`;
   };
@@ -52,10 +67,14 @@
     btnNo.style.top = `${y}px`;
   });
 
-  btnYes?.addEventListener('click', () => {
+  const handleYes = () => {
+    if (!btnYes || btnYes.disabled) return;
     if (btnNo) btnNo.style.display = 'none';
     btnYes.disabled = true;
     btnYes.innerHTML = '<span>Отлично! Печень уже празднует 🎉</span>';
     btnYes.style.cursor = 'default';
-  });
+  };
+
+  btnYes?.addEventListener('click', handleYes);
+  btnYes?.addEventListener('pointerup', (e) => { e.preventDefault(); handleYes(); });
 })();
